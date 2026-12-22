@@ -2,6 +2,10 @@ title: Les Ruchers de l’Orée
 lang: fr
 url: "https://www.lesruchersdeloree.fr"
 
+collections:
+  produits:
+    output: false
+
 exclude:
   - scripts
   - package.json
