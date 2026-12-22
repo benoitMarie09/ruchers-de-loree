@@ -46,3 +46,9 @@ test('les pages demandent à ne pas servir à l’entraînement d’IA', () => {
 test('le pied de page réserve les droits', () => {
   for (const page of pages) assert.match(lire(page), /<p>© \d{4} Les Ruchers de l’Orée\. Tous droits réservés\.<\/p>/, page);
 });
+
+test('robots.txt bloque les robots d’IA à la racine du domaine', () => {
+  const robots = lire('robots.txt');
+  assert.match(robots, /^User-agent: GPTBot$/m);
+  assert.match(robots, /^Disallow: \/$/m);
+});
