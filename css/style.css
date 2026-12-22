@@ -961,7 +961,7 @@ header {
       rgba(249, 246, 240, 0.9) 0%,
       rgba(242, 235, 215, 0.8) 100%
     ),
-    url("images/apiculteur-work.jpg");
+    url("../images/ruchers.jpg");
   background-size: cover;
   background-position: center;
   min-height: 60vh;
