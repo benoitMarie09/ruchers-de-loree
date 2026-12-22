@@ -11,93 +11,15 @@ title: Galerie photos
         role="grid"
         aria-label="Galerie photos des ruchers et miels"
       >
+        {%- for photo in site.data.galerie.photos %}
         <div class="gallery-item" tabindex="0" role="button">
           <img
-            src="images/gallery1.jpg"
-            alt="[photo1]consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore"
+            src="{{ photo.image | relative_url }}"
+            alt="{{ photo.legende | escape }}"
             loading="lazy"
           />
         </div>
-
-        <div class="gallery-item" tabindex="0" role="button">
-          <img
-            src="images/gallery2.jpg"
-            alt="[photo2]consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore"
-            loading="lazy"
-          />
-        </div>
-
-        <div class="gallery-item" tabindex="0" role="button">
-          <img
-            src="images/gallery3.jpg"
-            alt="[photo3]consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore"
-            loading="lazy"
-          />
-        </div>
-
-        <div class="gallery-item" tabindex="0" role="button">
-          <img
-            src="images/gallery4.jpg"
-            alt="[photo4]consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore"
-            loading="lazy"
-          />
-        </div>
-
-        <div class="gallery-item" tabindex="0" role="button">
-          <img
-            src="images/gallery5.jpg"
-            alt="[photo5]consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore"
-            loading="lazy"
-          />
-        </div>
-
-        <div class="gallery-item" tabindex="0" role="button">
-          <img
-            src="images/gallery6.jpg"
-            alt="[photo6]consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore"
-            loading="lazy"
-          />
-        </div>
-
-        <div class="gallery-item" tabindex="0" role="button">
-          <img
-            src="images/gallery7.jpg"
-            alt="[photo7]consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore"
-            loading="lazy"
-          />
-        </div>
-
-        <div class="gallery-item" tabindex="0" role="button">
-          <img
-            src="images/gallery8.jpg"
-            alt="[photo8]consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore"
-            loading="lazy"
-          />
-        </div>
-
-        <div class="gallery-item" tabindex="0" role="button">
-          <img
-            src="images/gallery9.jpg"
-            alt="[photo9]consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore"
-            loading="lazy"
-          />
-        </div>
-
-        <div class="gallery-item" tabindex="0" role="button">
-          <img
-            src="images/gallery10.jpg"
-            alt="[photo10]consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore"
-            loading="lazy"
-          />
-        </div>
-
-        <div class="gallery-item" tabindex="0" role="button">
-          <img
-            src="images/gallery11.jpg"
-            alt="[photo11]consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore"
-            loading="lazy"
-          />
-        </div>
+        {%- endfor %}
       </div>
     </main>
 
