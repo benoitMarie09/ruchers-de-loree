@@ -5,7 +5,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "node --test 'tests/*.test.js'"
+    "test": "scripts/build.sh && node --test 'tests/*.test.js'"
   },
   "keywords": [],
   "author": "",
