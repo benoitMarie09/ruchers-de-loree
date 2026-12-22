@@ -35,3 +35,8 @@ test('la feuille n’a plus l’ancien thème', () => {
     assert.ok(!css.includes(ancien), ancien);
   }
 });
+
+test('les grilles tiennent dans un écran de 320 px', () => {
+  const css = readFileSync('css/style.css', 'utf8');
+  assert.doesNotMatch(css, /minmax\(\d+px, 1fr\)/);
+});
