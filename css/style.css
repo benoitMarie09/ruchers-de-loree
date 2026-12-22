@@ -1,12 +1,46 @@
 /* ==========================================
-   LES RUCHERS DE L'ORÉE - CSS MODERNE
+   LES RUCHERS DE L'ORÉE · THÈME VIPÉRINE
    ========================================== */
 
-/* =================== */
+@font-face {
+  font-family: "Fraunces";
+  src: url("../assets/fonts/fraunces.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
 
-/*    RESET & BASE     */
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
 
-/* =================== */
+@font-face {
+  font-family: "Caveat";
+  src: url("../assets/fonts/caveat.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  --papier: #f9f8f6;
+  --encre: #2c2f45;
+  --encre-douce: #5d6075;
+  --viperine: #5b5f99;
+  --viperine-fonce: #43467a;
+  --miel: #e1a63f;
+  --miel-clair: #f6e7c4;
+  --miel-fonce: #8a5f12;
+  --sauge: #6e8a58;
+  --trait: #e7e4dc;
+  --police-titres: "Fraunces", Georgia, serif;
+  --police-texte: "Inter", system-ui, sans-serif;
+  --police-manuscrite: "Caveat", cursive;
+  --rayon: 18px;
+  --largeur-max: 1120px;
+  --marge: 28px;
+}
 
 *,
 *::before,
@@ -14,18 +48,120 @@
   box-sizing: border-box;
 }
 
-body,
+body {
+  margin: 0;
+  background: var(--papier);
+  color: var(--encre);
+  font: 16px/1.65 var(--police-texte);
+}
+
 h1,
 h2,
 h3,
+h4,
 p,
 ul,
-li,
-figure,
-figcaption {
+figure {
   margin: 0;
-  padding: 0;
 }
+
+h1,
+h2,
+h3 {
+  font-family: var(--police-titres);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: clamp(2.1rem, 4.5vw, 2.9rem);
+}
+
+h2 {
+  font-size: clamp(1.7rem, 3.2vw, 2.1rem);
+}
+
+img {
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+.conteneur {
+  max-width: var(--largeur-max);
+  margin: 0 auto;
+  padding: 0 var(--marge);
+}
+
+.manuscrit {
+  font-family: var(--police-manuscrite);
+  font-size: 1.9rem;
+  line-height: 1;
+  color: var(--viperine);
+}
+
+.surtitre {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sauge);
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border: 1.5px solid var(--viperine);
+  border-radius: 999px;
+  font: 600 0.875rem var(--police-texte);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.btn--plein {
+  background: var(--viperine);
+  color: #fff;
+}
+
+.btn--plein:hover {
+  background: var(--viperine-fonce);
+  border-color: var(--viperine-fonce);
+}
+
+.btn--contour {
+  background: transparent;
+  color: var(--viperine);
+}
+
+.btn--contour:hover {
+  background: var(--viperine);
+  color: #fff;
+}
+
+.lien {
+  color: var(--viperine);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.lien::after {
+  content: " →";
+}
+
+.tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--miel-clair);
+  color: var(--miel-fonce);
+  font-size: 0.75rem;
+}
+
+/* Anciennes variables, retirées à la fin de la refonte */
 
 :root {
   /* Palette couleurs naturelles et douces */
@@ -57,73 +193,11 @@ figcaption {
   --transition-slow: 0.4s ease;
 }
 
-body {
-  font-family: var(--font-primary);
-  color: var(--dark-brown);
-  background: var(--warm-white);
-  line-height: 1.6;
-  font-size: 1.1rem;
-}
-
-/* =================== */
-
-/*    COMPOSANTS       */
-
-/* =================== */
-
-/* Container */
 
 .container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 var(--space-sm);
-}
-
-/* Boutons */
-
-.btn {
-  display: inline-block;
-  padding: 12px 28px;
-  border: none;
-  border-radius: var(--radius-sm);
-  font-family: var(--font-secondary);
-  font-weight: 600;
-  text-decoration: none;
-  text-align: center;
-  cursor: pointer;
-  transition: all var(--transition-smooth);
-  font-size: 1rem;
-}
-
-.btn-primary {
-  background: linear-gradient(
-    135deg,
-    var(--primary-gold),
-    var(--secondary-gold)
-  );
-  color: white;
-  box-shadow: 0 4px 15px var(--shadow-color);
-}
-
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px var(--shadow-hover);
-  filter: brightness(1.1);
-}
-
-/* Cards */
-
-.card {
-  background: white;
-  border-radius: var(--radius-md);
-  box-shadow: 0 8px 30px var(--shadow-color);
-  transition: all var(--transition-smooth);
-  overflow: hidden;
-}
-
-.card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 15px 40px var(--shadow-hover);
 }
 
 /* =================== */
