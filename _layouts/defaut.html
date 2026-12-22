@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ site.title }}{% if page.title %} - {{ page.title }}{% endif %}</title>
+    {%- if page.description %}
+    <meta name="description" content="{{ page.description | escape }}" />
+    {%- endif %}
+    <link rel="stylesheet" href="{{ '/css/style.css' | relative_url }}" />
+  </head>
+
+  <body>
+    <header>
+      <nav class="navbar">
+        <ul>
+          {%- assign liens = "/,Accueil|/products.html,Nos produits|/elevage.html,Notre élevage|/gallery.html,Photos|/contact.html,Nous contacter" | split: "|" %}
+          {%- for lien in liens %}
+          {%- assign l = lien | split: "," %}
+          <li><a href="{{ l[0] | relative_url }}"{% if page.url == l[0] %} aria-current="page"{% endif %}>{{ l[1] }}</a></li>
+          {%- endfor %}
+        </ul>
+      </nav>
+    </header>
+{{ content }}
+  </body>
+</html>
