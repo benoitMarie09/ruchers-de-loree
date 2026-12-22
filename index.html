@@ -20,8 +20,8 @@ layout: defaut
         <p>{{ paragraphe | escape | newline_to_br }}</p>
         {%- endfor %}
         <img
-          src="images/gallery4.jpg"
-          alt="Nos ruchers dans les Cévennes"
+          src="{{ d.image | relative_url }}"
+          alt="{{ d.image_legende | escape }}"
           class="presentation-image"
         />
       </div>
