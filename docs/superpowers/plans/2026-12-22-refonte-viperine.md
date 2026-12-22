@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- Couleurs : `--papier: #f9f8f6`, `--encre: #2c2f45`, `--encre-douce: #5d6075`, `--viperine: #5b5f99`, `--viperine-fonce: #43467a`, `--miel: #e1a63f`, `--miel-clair: #f6e7c4`, `--miel-fonce: #8a5f12`, `--sauge: #6e8a58`, `--trait: #e7e4dc`.
+- Couleurs : `--papier: #f9f8f6`, `--encre: #2c2f45`, `--encre-douce: #5d6075`, `--viperine: #5b5f99`, `--viperine-fonce: #43467a`, `--miel: #e1a63f`, `--miel-clair: #f6e7c4`, `--miel-fonce: #8a5f12`, `--sauge: #56703f`, `--trait: #e7e4dc`.
 - Polices : Fraunces (titres), Inter (texte), Caveat (manuscrit), servies depuis `assets/fonts/*.woff2`, aucun appel externe.
 - Toute valeur venant du CMS passe par `| escape` (et `| newline_to_br` pour les champs `text`).
 - Aucun texte inventé de la maquette n'est repris ; seuls les textes de `_data/` et `_produits/`.

@@ -34,7 +34,7 @@ gabarits.
   `#2c2f45`, bleu-violet vipérine `#5b5f99` (boutons, touche
   manuscrite), violet foncé `#43467a` (pied de page), jaune miel
   `#e1a63f` (soulignés), pastilles miel clair `#f6e7c4` / `#8a5f12`,
-  vert sauge `#6e8a58` (surtitres).
+  vert sauge `#56703f` (surtitres ; `#6e8a58` de l'étiquette, assombri pour la lisibilité).
 - Polices : Fraunces (titres), Inter (texte), Caveat (touches
   manuscrites, nom dans l'en-tête).
 - Bannière : le haut de l'étiquette Causse de Blandas (nom de la
