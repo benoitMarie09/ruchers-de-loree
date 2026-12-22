@@ -276,12 +276,24 @@ a {
 
 .bandeau {
   width: 100%;
+  max-width: 1150px;
+  margin: 0 auto;
   aspect-ratio: 1150 / 318;
-  max-height: 360px;
   background-size: cover;
   background-position: top center;
   -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
   mask-image: linear-gradient(to bottom, #000 70%, transparent);
+}
+
+@media (min-width: 1150px) {
+  .bandeau {
+    -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent),
+      linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to bottom, #000 70%, transparent),
+      linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    mask-composite: intersect;
+  }
 }
 
 .accroche {

@@ -42,3 +42,10 @@ test('les sections facultatives dépendent de leur contenu', () => {
   assert.match(gabarit, /{%-? if d\.recit_image and d\.recit_image != "" %}/);
   assert.match(gabarit, /{%-? if une\.size > 0 %}/);
 });
+
+test('la bannière ne dépasse pas la taille de son image', () => {
+  const css = readFileSync('css/style.css', 'utf8');
+  const bandeau = css.split('\n.bandeau {')[1].split('}')[0];
+  assert.match(bandeau, /max-width: 1150px;/);
+  assert.doesNotMatch(bandeau, /max-height/);
+});
