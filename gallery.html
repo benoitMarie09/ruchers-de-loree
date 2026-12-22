@@ -3,25 +3,20 @@ layout: defaut
 title: Galerie photos
 ---
 
-    <main class="gallery">
-      <h2>Galerie photos</h2>
+<section class="entete-page">
+  <p class="manuscrit">la vie au rucher</p>
+  <h1>Galerie photos</h1>
+</section>
 
-      <div
-        class="gallery-grid"
-        role="grid"
-        aria-label="Galerie photos des ruchers et miels"
-      >
-        {%- for photo in site.data.galerie.photos %}
-        <div class="gallery-item" tabindex="0" role="button">
-          <img
-            src="{{ photo.image | relative_url }}"
-            alt="{{ photo.legende | escape }}"
-            loading="lazy"
-          />
-        </div>
-        {%- endfor %}
-      </div>
-    </main>
+<section class="conteneur galerie">
+  <div class="gallery-grid" aria-label="Galerie photos des ruchers et miels">
+    {%- for photo in site.data.galerie.photos %}
+    <div class="gallery-item" tabindex="0" role="button">
+      <img src="{{ photo.image | relative_url }}" alt="{{ photo.legende | escape }}" loading="lazy" />
+    </div>
+    {%- endfor %}
+  </div>
+</section>
 
     <!-- Lightbox -->
     <div

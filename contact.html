@@ -2,15 +2,25 @@
 layout: defaut
 title: Contact
 ---
-{% assign d = site.data.contact %}
-    <section class="contact-info">
-      <div class="container">
-        <h2>{{ d.titre | escape }}</h2>
-        <p>{{ d.introduction | escape | newline_to_br }}</p>
-        <ul>
-          <li><strong>Téléphone :</strong> {{ d.telephone | escape }}</li>
-          <li><strong>Email :</strong> {{ d.email | escape }}</li>
-          <li><strong>Adresse :</strong> {{ d.adresse | escape }}</li>
-        </ul>
-      </div>
-    </section>
+{%- assign d = site.data.contact %}
+<section class="entete-page">
+  <h1>{{ d.titre | escape }}</h1>
+  <p class="entete-page__texte">{{ d.introduction | escape | newline_to_br }}</p>
+</section>
+
+<section class="coordonnees">
+  <dl>
+    {%- if d.telephone %}
+    <dt>Téléphone</dt>
+    <dd><a href="tel:{{ d.telephone | remove: ' ' | remove: '.' | escape }}">{{ d.telephone | escape }}</a></dd>
+    {%- endif %}
+    {%- if d.email %}
+    <dt>E-mail</dt>
+    <dd><a href="mailto:{{ d.email | escape }}">{{ d.email | escape }}</a></dd>
+    {%- endif %}
+    {%- if d.adresse %}
+    <dt>Adresse</dt>
+    <dd>{{ d.adresse | escape }}</dd>
+    {%- endif %}
+  </dl>
+</section>

@@ -3,44 +3,35 @@ layout: defaut
 title: Notre élevage
 description: "Découvrez nos méthodes d'élevage respectueuses des abeilles et de l'environnement dans les Cévennes."
 ---
-{% assign d = site.data.elevage %}
-    <section class="elevage-hero">
-      <div class="elevage-hero-content">
-        <h1>{{ d.titre | escape }}</h1>
-        <p>{{ d.introduction | escape | newline_to_br }}</p>
-      </div>
-    </section>
+{%- assign d = site.data.elevage %}
+<section class="entete-page">
+  <h1>{{ d.titre | escape }}</h1>
+  <p class="entete-page__texte">{{ d.introduction | escape | newline_to_br }}</p>
+</section>
 
-    <main class="elevage-content">
-      <div class="container">
-        <!-- Philosophie -->
-        <section class="section-block">
-          <h2 class="section-title">{{ d.philosophie_titre | escape }}</h2>
-          <p style="font-size: 1.2rem; line-height: 1.8; color: #6b5538">
-            {{ d.philosophie | escape | newline_to_br }}
-          </p>
+<section class="philosophie conteneur">
+  <h2>{{ d.philosophie_titre | escape }}</h2>
+  <p class="philosophie__texte">{{ d.philosophie | escape | newline_to_br }}</p>
+  <ul class="valeurs">
+    {%- for valeur in d.valeurs %}
+    <li class="valeur">
+      <h3>{{ valeur.titre | escape }}</h3>
+      <p>{{ valeur.texte | escape | newline_to_br }}</p>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
 
-          <ul class="values-list">
-            {%- for valeur in d.valeurs %}
-            <li>
-              <strong>{{ valeur.titre | escape }}</strong>
-              {{ valeur.texte | escape | newline_to_br }}
-            </li>
-            {%- endfor %}
-          </ul>
-        </section>
-
-        <!-- Méthodes d'élevage -->
-        <section class="section-block">
-          <h2 class="section-title">{{ d.methodes_titre | escape }}</h2>
-          <div class="method-grid">
-            {%- for methode in d.methodes %}
-            <div class="method-card">
-              <h3>{{ methode.titre | escape }}</h3>
-              <p>{{ methode.texte | escape | newline_to_br }}</p>
-            </div>
-            {%- endfor %}
-          </div>
-        </section>
-      </div>
-    </main>
+<section class="methodes">
+  <div class="conteneur">
+    <h2>{{ d.methodes_titre | escape }}</h2>
+    <div class="methodes__grille">
+      {%- for methode in d.methodes %}
+      <article class="methode">
+        <h3>{{ methode.titre | escape }}</h3>
+        <p>{{ methode.texte | escape | newline_to_br }}</p>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
