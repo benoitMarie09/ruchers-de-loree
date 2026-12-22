@@ -12,7 +12,8 @@
   <body>
     <header class="entete">
       <div class="conteneur entete__contenu">
-        <a class="entete__nom" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+        <a class="entete__nom" href="{{ '/' | relative_url }}">
+          {%- if site.data.accueil.logo and site.data.accueil.logo != "" %}<img class="entete__logo" src="{{ site.data.accueil.logo | relative_url }}" alt="" />{% endif %}{{ site.title }}</a>
         <nav class="entete__nav">
           <ul>
             {%- assign liens = "/,Accueil|/products.html,Nos produits|/elevage.html,Notre élevage|/gallery.html,Photos|/contact.html,Contact" | split: "|" %}
@@ -30,7 +31,7 @@
       <div class="conteneur pied__colonnes">
         <div>
           <p class="pied__nom">{{ site.title }}</p>
-          <p>{{ site.data.accueil.sous_titre | escape }}</p>
+          <p>{{ site.data.accueil.description | escape }}</p>
         </div>
         <div>
           <h4>Nous trouver</h4>

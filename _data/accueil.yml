@@ -1,12 +1,14 @@
 logo: ""
 description: "Miel bio des Cévennes : miels, pollen et produits de la ruche des Ruchers de l’Orée."
 image_partage: /images/partage.jpg
-titre: "Les Ruchers de l’Orée"
-sous_titre: "Bienvenue sur notre site"
+bandeau: /images/bandeau.jpg
+manuscrit: "bienvenue à l’orée…"
+titre: "Une petite miellerie familiale, perchée dans les Cévennes"
 introduction: "orem ipsum dolor sit amet, consectetur adipiscing eli,\nNous produisons du miel bio dans les Cévennes."
-image: /images/gallery4.jpg
-image_legende: "Nos ruchers dans les Cévennes"
-presentation_titre: "À propos de nos ruchers"
-presentation:
+recit_surtitre: "Haute vallée cévenole"
+recit_titre: "À propos de nos ruchers"
+recit_texte:
   - "minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia"
   - "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium"
+recit_image: /images/gallery4.jpg
+recit_legende: "Nos ruchers dans les Cévennes"

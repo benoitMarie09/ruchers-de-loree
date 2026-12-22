@@ -60,13 +60,13 @@ content:
     fields:
       - name: logo
         label: Logo
-        description: Affiché au-dessus du titre. SVG ou PNG à fond transparent, de préférence carré. Laisser vide pour ne rien afficher.
+        description: Affiché à gauche du nom, dans l'en-tête de toutes les pages. SVG ou PNG à fond transparent, de préférence carré. Laisser vide pour ne rien afficher.
         type: image
         options:
           extensions: [svg, png]
       - name: description
         label: Description du site
-        description: Une phrase, affichée par les moteurs de recherche et dans les aperçus de lien (Facebook, messageries).
+        description: Une phrase, affichée en pied de page, par les moteurs de recherche et dans les aperçus de lien (Facebook, messageries).
         type: string
       - name: image_partage
         label: Image d'aperçu des liens
@@ -74,34 +74,45 @@ content:
         type: image
         options:
           extensions: [jpg, jpeg, png]
-      - name: titre
-        label: Titre
-        type: string
-        required: true
-      - name: sous_titre
-        label: Sous-titre
-        type: string
-      - name: introduction
-        label: Introduction
-        type: text
-      - name: image
-        label: Photo de présentation
+      - name: bandeau
+        label: Bannière
+        description: Illustration en haut de l'accueil, environ 1150 × 320 px. Le bas s'efface dans le fond de la page.
         type: image
         required: true
         options:
           extensions: [jpg, jpeg, png, webp]
-      - name: image_legende
-        label: Description de la photo
-        description: Lue par les lecteurs d'écran et affichée si la photo ne charge pas.
+      - name: manuscrit
+        label: Phrase manuscrite
+        description: Courte phrase écrite à la main au-dessus du titre.
         type: string
-      - name: presentation_titre
-        label: Titre de la présentation
+      - name: titre
+        label: Titre
         type: string
-      - name: presentation
-        label: Présentation
+        required: true
+      - name: introduction
+        label: Introduction
+        type: text
+      - name: recit_surtitre
+        label: Surtitre du récit
+        description: Petit texte en capitales au-dessus du titre du récit.
+        type: string
+      - name: recit_titre
+        label: Titre du récit
+        type: string
+      - name: recit_texte
+        label: Texte du récit
         description: Un paragraphe par élément.
         type: text
         list: true
+      - name: recit_image
+        label: Photo du récit
+        type: image
+        options:
+          extensions: [jpg, jpeg, png, webp]
+      - name: recit_legende
+        label: Description de la photo du récit
+        description: Lue par les lecteurs d'écran et affichée si la photo ne charge pas.
+        type: string
 
   - name: produits_page
     label: Page Nos produits

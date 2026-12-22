@@ -1,4 +1,6 @@
 photos:
+  - image: /images/homepage.jpg
+    legende: "consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore"
   - image: /images/gallery1.jpg
     legende: "consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore"
   - image: /images/gallery2.jpg

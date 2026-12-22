@@ -1,30 +1,64 @@
 ---
 layout: defaut
 ---
-{% assign d = site.data.accueil %}
-    <section class="hero">
-      <div class="overlay">
-        <div class="hero-content">
-          {%- if d.logo and d.logo != "" %}
-          <img src="{{ d.logo | relative_url }}" alt="" class="logo" />
-          {%- endif %}
-          <h1>{{ d.titre | escape }}</h1>
-          <h2>{{ d.sous_titre | escape }}</h2>
-          <p>{{ d.introduction | escape | newline_to_br }}</p>
-        </div>
-      </div>
-    </section>
+{%- assign d = site.data.accueil %}
+<div class="bandeau" style="background-image: url('{{ d.bandeau | relative_url }}')" role="img" aria-label="{{ site.title }}"></div>
 
-    <section class="presentation">
-      <div class="container">
-        <h2>{{ d.presentation_titre | escape }}</h2>
-        {%- for paragraphe in d.presentation %}
-        <p>{{ paragraphe | escape | newline_to_br }}</p>
-        {%- endfor %}
-        <img
-          src="{{ d.image | relative_url }}"
-          alt="{{ d.image_legende | escape }}"
-          class="presentation-image"
-        />
+<section class="accroche">
+  {%- if d.manuscrit %}
+  <p class="manuscrit">{{ d.manuscrit | escape }}</p>
+  {%- endif %}
+  <h1>{{ d.titre | escape }}</h1>
+  <p class="accroche__texte">{{ d.introduction | escape | newline_to_br }}</p>
+  <p class="accroche__boutons">
+    <a class="btn btn--plein" href="{{ '/products.html' | relative_url }}">Découvrir nos produits</a>
+    <a class="btn btn--contour" href="{{ '/elevage.html' | relative_url }}">Notre façon de travailler</a>
+  </p>
+</section>
+
+<section class="recit conteneur{% unless d.recit_image %} recit--sans-image{% endunless %}">
+  {%- if d.recit_image %}
+  <img class="recit__image" src="{{ d.recit_image | relative_url }}" alt="{{ d.recit_legende | escape }}" />
+  {%- endif %}
+  <div>
+    {%- if d.recit_surtitre %}
+    <p class="surtitre">{{ d.recit_surtitre | escape }}</p>
+    {%- endif %}
+    <h2>{{ d.recit_titre | escape }}</h2>
+    {%- for paragraphe in d.recit_texte %}
+    <p>{{ paragraphe | escape | newline_to_br }}</p>
+    {%- endfor %}
+    <a class="lien" href="{{ '/elevage.html' | relative_url }}">Notre élevage</a>
+  </div>
+</section>
+
+{%- assign une = site.produits | where: "une", true | sort: "ordre", "last" %}
+{%- if une.size > 0 %}
+<section class="vitrine">
+  <div class="conteneur">
+    <div class="vitrine__tete">
+      <div>
+        <p class="manuscrit">de la ruche au pot</p>
+        <h2>Nos miels</h2>
       </div>
-    </section>
+      <a class="lien" href="{{ '/products.html' | relative_url }}">Tous nos produits</a>
+    </div>
+    <div class="grille-cartes">
+      {%- for produit in une limit: 3 %}
+      {% include carte-produit.html produit=produit %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+<section class="rucher conteneur">
+  <p class="manuscrit">la vie au rucher</p>
+  <h2>En images</h2>
+  <div class="photos">
+    {%- for photo in site.data.galerie.photos limit: 4 %}
+    <img src="{{ photo.image | relative_url }}" alt="{{ photo.legende | escape }}" loading="lazy" />
+    {%- endfor %}
+  </div>
+  <a class="lien" href="{{ '/gallery.html' | relative_url }}">Toutes les photos</a>
+</section>
