@@ -54,6 +54,12 @@ content:
     type: file
     path: _data/accueil.yml
     fields:
+      - name: logo
+        label: Logo
+        description: Affiché au-dessus du titre. SVG ou PNG à fond transparent, de préférence carré. Laisser vide pour ne rien afficher.
+        type: image
+        options:
+          extensions: [svg, png]
       - name: titre
         label: Titre
         type: string

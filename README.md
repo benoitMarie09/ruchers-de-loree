@@ -20,6 +20,10 @@ fichier `CNAME`.
      **Page Contact** : les textes de chaque page ;
    - **Galerie photos** : les photos et leurs légendes.
 
+Le logo affiché au-dessus du titre de l'accueil se dépose dans
+**Page Accueil → Logo** (SVG ou PNG à fond transparent, carré). Laissé
+vide, rien ne s'affiche.
+
 Chaque enregistrement dans Pages CMS crée un commit sur GitHub. Le site
 est republié quelques minutes plus tard.
 

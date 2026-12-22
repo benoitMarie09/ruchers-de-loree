@@ -5,7 +5,9 @@ layout: defaut
     <section class="hero">
       <div class="overlay">
         <div class="hero-content">
-          <img src="images/beehive-icon.svg" alt="Logo ruche" class="logo" />
+          {%- if d.logo and d.logo != "" %}
+          <img src="{{ d.logo | relative_url }}" alt="" class="logo" />
+          {%- endif %}
           <h1>{{ d.titre | escape }}</h1>
           <h2>{{ d.sous_titre | escape }}</h2>
           <p>{{ d.introduction | escape | newline_to_br }}</p>
