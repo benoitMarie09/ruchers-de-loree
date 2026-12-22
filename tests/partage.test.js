@@ -14,8 +14,8 @@ test('accueil décrit le site pour les aperçus de lien', () => {
   assert.equal(m['description'], description);
   assert.equal(m['og:title'], 'Les Ruchers de l’Orée');
   assert.equal(m['og:description'], description);
-  assert.equal(m['og:url'], 'https://www.lesruchersdeloree.fr/');
-  assert.equal(m['og:image'], 'https://www.lesruchersdeloree.fr/images/partage.jpg');
+  assert.equal(m['og:url'], 'https://benoitmarie09.github.io/ruchers-de-loree/');
+  assert.equal(m['og:image'], 'https://benoitmarie09.github.io/ruchers-de-loree/images/partage.jpg');
   assert.equal(m['og:type'], 'website');
   assert.equal(m['og:locale'], 'fr_FR');
   assert.equal(m['twitter:card'], 'summary_large_image');
@@ -25,13 +25,13 @@ test('une page peut avoir son propre titre et sa propre description', () => {
   const m = metas(lire('elevage.html'));
   assert.equal(m['og:title'], 'Les Ruchers de l’Orée - Notre élevage');
   assert.match(m['og:description'], /^Découvrez nos méthodes d&#39;élevage/);
-  assert.equal(m['og:url'], 'https://www.lesruchersdeloree.fr/elevage.html');
+  assert.equal(m['og:url'], 'https://benoitmarie09.github.io/ruchers-de-loree/elevage.html');
 });
 
 test('icônes d’onglet et d’écran d’accueil déclarées et publiées', () => {
   const html = lire('index.html');
-  assert.match(html, /<link rel="icon" href="\/favicon-32\.png" sizes="32x32" type="image\/png" \/>\s*<link rel="icon" href="\/favicon\.svg" type="image\/svg\+xml" \/>/);
-  assert.match(html, /<link rel="apple-touch-icon" href="\/apple-touch-icon\.png" \/>/);
+  assert.match(html, /<link rel="icon" href="\/ruchers-de-loree\/favicon-32\.png" sizes="32x32" type="image\/png" \/>\s*<link rel="icon" href="\/ruchers-de-loree\/favicon\.svg" type="image\/svg\+xml" \/>/);
+  assert.match(html, /<link rel="apple-touch-icon" href="\/ruchers-de-loree\/apple-touch-icon\.png" \/>/);
   assert.match(lire('favicon.svg'), /^<svg /);
   for (const [f, taille] of [['favicon-32.png', 32], ['apple-touch-icon.png', 180]]) {
     const png = readFileSync(`_site/${f}`);
