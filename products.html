@@ -4,7 +4,7 @@ title: Nos produits
 ---
 {%- assign d = site.data.produits %}
 <section class="entete-page">
-  {%- if d.sous_titre %}
+  {%- if d.sous_titre and d.sous_titre != "" %}
   <p class="manuscrit">{{ d.sous_titre | escape }}</p>
   {%- endif %}
   <h1>{{ d.titre | escape }}</h1>

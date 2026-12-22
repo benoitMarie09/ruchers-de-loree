@@ -5,7 +5,7 @@ layout: defaut
 <div class="bandeau" style="background-image: url('{{ d.bandeau | relative_url }}')" role="img" aria-label="{{ site.title }}"></div>
 
 <section class="accroche">
-  {%- if d.manuscrit %}
+  {%- if d.manuscrit and d.manuscrit != "" %}
   <p class="manuscrit">{{ d.manuscrit | escape }}</p>
   {%- endif %}
   <h1>{{ d.titre | escape }}</h1>
@@ -16,17 +16,21 @@ layout: defaut
   </p>
 </section>
 
-<section class="recit conteneur{% unless d.recit_image %} recit--sans-image{% endunless %}">
-  {%- if d.recit_image %}
+<section class="recit conteneur{% if d.recit_image == nil or d.recit_image == "" %} recit--sans-image{% endif %}">
+  {%- if d.recit_image and d.recit_image != "" %}
   <img class="recit__image" src="{{ d.recit_image | relative_url }}" alt="{{ d.recit_legende | escape }}" />
   {%- endif %}
   <div>
-    {%- if d.recit_surtitre %}
+    {%- if d.recit_surtitre and d.recit_surtitre != "" %}
     <p class="surtitre">{{ d.recit_surtitre | escape }}</p>
     {%- endif %}
+    {%- if d.recit_titre and d.recit_titre != "" %}
     <h2>{{ d.recit_titre | escape }}</h2>
+    {%- endif %}
     {%- for paragraphe in d.recit_texte %}
+    {%- if paragraphe != "" %}
     <p>{{ paragraphe | escape | newline_to_br }}</p>
+    {%- endif %}
     {%- endfor %}
     <a class="lien" href="{{ '/elevage.html' | relative_url }}">Notre élevage</a>
   </div>
@@ -52,6 +56,7 @@ layout: defaut
 </section>
 {%- endif %}
 
+{%- if site.data.galerie.photos.size > 0 %}
 <section class="rucher conteneur">
   <p class="manuscrit">la vie au rucher</p>
   <h2>En images</h2>
@@ -62,3 +67,4 @@ layout: defaut
   </div>
   <a class="lien" href="{{ '/gallery.html' | relative_url }}">Toutes les photos</a>
 </section>
+{%- endif %}

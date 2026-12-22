@@ -10,15 +10,15 @@ title: Contact
 
 <section class="coordonnees">
   <dl>
-    {%- if d.telephone %}
+    {%- if d.telephone and d.telephone != "" %}
     <dt>Téléphone</dt>
     <dd><a href="tel:{{ d.telephone | remove: ' ' | remove: '.' | escape }}">{{ d.telephone | escape }}</a></dd>
     {%- endif %}
-    {%- if d.email %}
+    {%- if d.email and d.email != "" %}
     <dt>E-mail</dt>
     <dd><a href="mailto:{{ d.email | escape }}">{{ d.email | escape }}</a></dd>
     {%- endif %}
-    {%- if d.adresse %}
+    {%- if d.adresse and d.adresse != "" %}
     <dt>Adresse</dt>
     <dd>{{ d.adresse | escape }}</dd>
     {%- endif %}

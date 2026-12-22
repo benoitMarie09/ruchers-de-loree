@@ -31,17 +31,19 @@
       <div class="conteneur pied__colonnes">
         <div>
           <p class="pied__nom">{{ site.title }}</p>
+          {%- if site.data.accueil.description and site.data.accueil.description != "" %}
           <p>{{ site.data.accueil.description | escape }}</p>
+          {%- endif %}
         </div>
         <div>
           <h4>Nous trouver</h4>
-          {%- if contact.adresse %}
+          {%- if contact.adresse and contact.adresse != "" %}
           <p>{{ contact.adresse | escape }}</p>
           {%- endif %}
-          {%- if contact.telephone %}
+          {%- if contact.telephone and contact.telephone != "" %}
           <p>{{ contact.telephone | escape }}</p>
           {%- endif %}
-          {%- if contact.email %}
+          {%- if contact.email and contact.email != "" %}
           <p><a href="mailto:{{ contact.email | escape }}">{{ contact.email | escape }}</a></p>
           {%- endif %}
         </div>

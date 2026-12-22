@@ -39,6 +39,6 @@ test('la vie au rucher', () => {
 
 test('les sections facultatives dépendent de leur contenu', () => {
   const gabarit = readFileSync('index.html', 'utf8');
-  assert.match(gabarit, /{%-? if d\.recit_image %}/);
+  assert.match(gabarit, /{%-? if d\.recit_image and d\.recit_image != "" %}/);
   assert.match(gabarit, /{%-? if une\.size > 0 %}/);
 });

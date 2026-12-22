@@ -21,5 +21,5 @@ test('le pied de page reprend les coordonnées et la boutique', () => {
 
 test('une coordonnée vide n’est pas affichée', () => {
   const gabarit = readFileSync('_layouts/defaut.html', 'utf8');
-  for (const champ of ['adresse', 'telephone', 'email']) assert.match(gabarit, new RegExp(`{%-? if contact\\.${champ} %}`), champ);
+  for (const champ of ['adresse', 'telephone', 'email']) assert.match(gabarit, new RegExp(`{%-? if contact\\.${champ} and contact\\.${champ} != "" %}`), champ);
 });
