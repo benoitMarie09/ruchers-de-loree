@@ -7,5 +7,6 @@ etiquettes:
   - "250g / 500g / 1kg"
   - "Terroir unique"
   - "Texture crémeuse"
+une: true
 ordre: 30
 ---

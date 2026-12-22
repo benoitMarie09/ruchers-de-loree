@@ -44,6 +44,10 @@ content:
         description: "Une par ligne, par exemple : 250g / 500g / 1kg, Récolte été."
         type: string
         list: true
+      - name: une
+        label: À la une
+        description: Affiché sur l'accueil, dans « Nos miels » (3 au maximum, dans l'ordre d'affichage).
+        type: boolean
       - name: ordre
         label: Ordre d'affichage
         description: Les plus petits nombres s'affichent en premier. Sans ordre, le produit passe en dernier.

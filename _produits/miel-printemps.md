@@ -7,5 +7,6 @@ etiquettes:
   - "250g / 500g / 1kg"
   - "Avril - Mai"
   - "Goût délicat"
+une: true
 ordre: 40
 ---
