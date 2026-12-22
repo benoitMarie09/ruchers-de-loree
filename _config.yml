@@ -1,0 +1,14 @@
+title: Les Ruchers de l’Orée
+lang: fr
+url: "https://www.lesruchersdeloree.fr"
+
+exclude:
+  - scripts
+  - package.json
+  - package-lock.json
+  - README.md
+  - node_modules
+  - vendor
+  - Gemfile
+  - Gemfile.lock
+  - optimize_images.fish
