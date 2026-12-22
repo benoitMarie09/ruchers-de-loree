@@ -2,203 +2,55 @@
 layout: defaut
 title: Nos produits
 ---
-{% assign d = site.data.produits %}
-    <!-- Header spécifique produits -->
-    <section class="products-header">
-      <h1>{{ d.titre | escape }}</h1>
-      <p class="subtitle">{{ d.sous_titre | escape }}</p>
-      <p class="intro-text">{{ d.introduction | escape | newline_to_br }}</p>
-    </section>
+{%- assign d = site.data.produits %}
+<section class="entete-page">
+  {%- if d.sous_titre %}
+  <p class="manuscrit">{{ d.sous_titre | escape }}</p>
+  {%- endif %}
+  <h1>{{ d.titre | escape }}</h1>
+  <p class="entete-page__texte">{{ d.introduction | escape | newline_to_br }}</p>
+</section>
 
-    <!-- Filtres -->
-    <section class="products-filters container">
-      <div class="filter-buttons">
-        <button class="filter-btn active" data-filter="all">
-          Tous nos produits
-        </button>
-        <button class="filter-btn" data-filter="miel">
-          Miels
-        </button>
-        <button class="filter-btn" data-filter="produit-ruche">
-          Produit de la ruche
-        </button>
-        <button class="filter-btn" data-filter="produit-transforme">
-          Produits transformés
-        </button>
-      </div>
-    </section>
+<section class="conteneur produits">
+  <div class="filtres">
+    <button class="filtre filtre--actif" data-filter="all">Tous nos produits</button>
+    <button class="filtre" data-filter="miel">Miels</button>
+    <button class="filtre" data-filter="produit-ruche">Produits de la ruche</button>
+    <button class="filtre" data-filter="produit-transforme">Produits transformés</button>
+  </div>
 
-    <!-- Grille des produits -->
-    <main class="products-main">
-      <div class="products-grid-new">
-        {%- assign produits = site.produits | sort: "ordre", "last" %}
-        {%- for produit in produits %}
-        {%- case produit.categorie %}
-          {%- when "miel" %}{% assign type = "Miel" %}{% assign filtres = "miel produit-ruche" %}
-          {%- when "produit-ruche" %}{% assign type = "Produit de la ruche" %}{% assign filtres = "produit-ruche" %}
-          {%- when "produit-transforme" %}{% assign type = "Produit transformé" %}{% assign filtres = "produit-transforme" %}
-        {%- endcase %}
-        <article class="product-card-new" data-category="{{ filtres }}">
-          <div class="product-image-container">
-            <img src="{{ produit.image | relative_url }}" alt="{{ produit.titre | escape }}" />
-            <div class="product-badge">Bio</div>
-          </div>
-          <div class="product-content-new">
-            <div class="product-type">{{ type }}</div>
-            <h3 class="product-title">{{ produit.titre | escape }}</h3>
-            <p class="product-description-new">
-              {{ produit.description | escape | newline_to_br }}
-            </p>
-            <div class="product-features">
-              {%- for etiquette in produit.etiquettes %}
-              <span class="feature-tag">{{ etiquette | escape }}</span>
-              {%- endfor %}
-            </div>
-            <div class="product-footer">
-              <a
-                href="{{ d.boutique | escape }}"
-                target="_blank"
-                class="contact-btn kuupanda"
-                >Acheter en ligne</a
-              >
-            </div>
-          </div>
-        </article>
-        {%- endfor %}
-      </div>
-    </main>
+  <div class="grille-cartes">
+    {%- assign produits = site.produits | sort: "ordre", "last" %}
+    {%- for produit in produits %}
+    {% include carte-produit.html produit=produit %}
+    {%- endfor %}
+  </div>
+</section>
 
-    <!-- Section informations -->
-    <section class="products-info">
-      <!-- Informations commande -->
-      <div
-        style="
-          margin-top: 3rem;
-          padding: 2rem;
-          background: white;
-          border-radius: 12px;
-          text-align: left;
-          max-width: 800px;
-          margin-left: auto;
-          margin-right: auto;
-        "
-      >
-        <h3
-          style="
-            color: var(--dark-brown);
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-          "
-        >
-          🛒 <span>Comment commander ?</span>
-        </h3>
-        <div
-          style="
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2rem;
-            margin-top: 1rem;
-          "
-        >
-          <div>
-            <h4 style="color: #4caf50; margin-bottom: 0.5rem">
-              🌐 Achat en ligne
-            </h4>
-            <p
-              style="font-size: 0.95rem; line-height: 1.6; margin-bottom: 1rem"
-            >
-              {{ d.achat_en_ligne | escape | newline_to_br }}
-            </p>
-            <a
-              href="{{ d.boutique | escape }}"
-              target="_blank"
-              class="contact-btn kuupanda"
-              >Voir la boutique</a
-            >
-          </div>
-          <div>
-            <h4 style="color: var(--primary-gold); margin-bottom: 0.5rem">
-              📞 Contact direct
-            </h4>
-            <p
-              style="font-size: 0.95rem; line-height: 1.6; margin-bottom: 1rem"
-            >
-              {{ d.contact_direct | escape | newline_to_br }}
-            </p>
-            <a href="contact.html" class="contact-btn contact"
-              >Nous contacter</a
-            >
-          </div>
-        </div>
-      </div>
-    </section>
+<section class="commande conteneur">
+  <h2>Comment commander ?</h2>
+  <div class="commande__colonnes">
+    <div>
+      <h3>Achat en ligne</h3>
+      <p>{{ d.achat_en_ligne | escape | newline_to_br }}</p>
+      <a class="btn btn--plein" href="{{ d.boutique | escape }}" target="_blank">Voir la boutique</a>
+    </div>
+    <div>
+      <h3>Contact direct</h3>
+      <p>{{ d.contact_direct | escape | newline_to_br }}</p>
+      <a class="btn btn--contour" href="{{ '/contact.html' | relative_url }}">Nous contacter</a>
+    </div>
+  </div>
+</section>
 
-    <script>
-      // Système de filtrage des produits
-      document.addEventListener("DOMContentLoaded", function () {
-        const filterButtons = document.querySelectorAll(".filter-btn");
-        const productCards = document.querySelectorAll(".product-card-new");
-
-        filterButtons.forEach((button) => {
-          button.addEventListener("click", function () {
-            // Retirer la classe active de tous les boutons
-            filterButtons.forEach((btn) => btn.classList.remove("active"));
-            // Ajouter la classe active au bouton cliqué
-            this.classList.add("active");
-
-            const filter = this.getAttribute("data-filter");
-
-            productCards.forEach((card) => {
-              if (filter === "all") {
-                card.style.display = "block";
-                setTimeout(() => {
-                  card.style.opacity = "1";
-                  card.style.transform = "translateY(0)";
-                }, 50);
-              } else {
-                const categories = card.getAttribute("data-category");
-                if (categories && categories.includes(filter)) {
-                  card.style.display = "block";
-                  setTimeout(() => {
-                    card.style.opacity = "1";
-                    card.style.transform = "translateY(0)";
-                  }, 50);
-                } else {
-                  card.style.opacity = "0";
-                  card.style.transform = "translateY(20px)";
-                  setTimeout(() => {
-                    card.style.display = "none";
-                  }, 300);
-                }
-              }
-            });
-          });
-        });
-
-        // Animation d'apparition des cartes
-        const observerOptions = {
-          threshold: 0.1,
-          rootMargin: "0px 0px -50px 0px",
-        };
-
-        const cardObserver = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.style.opacity = "1";
-              entry.target.style.transform = "translateY(0)";
-            }
-          });
-        }, observerOptions);
-
-        // Initialiser l'animation pour toutes les cartes
-        productCards.forEach((card) => {
-          card.style.opacity = "0";
-          card.style.transform = "translateY(30px)";
-          card.style.transition = "all 0.6s ease";
-          cardObserver.observe(card);
-        });
+<script>
+  document.querySelectorAll(".filtre").forEach((bouton) => {
+    bouton.addEventListener("click", () => {
+      document.querySelectorAll(".filtre").forEach((b) => b.classList.toggle("filtre--actif", b === bouton));
+      const filtre = bouton.dataset.filter;
+      document.querySelectorAll(".produits .carte").forEach((carte) => {
+        carte.hidden = filtre !== "all" && !carte.dataset.category.split(" ").includes(filtre);
       });
-    </script>
-
+    });
+  });
+</script>
