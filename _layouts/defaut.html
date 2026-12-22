@@ -3,11 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{{ site.title }}{% if page.title %} - {{ page.title }}{% endif %}</title>
-    {%- if page.description %}
-    <meta name="description" content="{{ page.description | escape }}" />
-    {%- endif %}
-    <meta name="robots" content="noai, noimageai" />
+    {%- capture titre_page %}{{ site.title }}{% if page.title %} - {{ page.title }}{% endif %}{% endcapture %}
+    <title>{{ titre_page | escape }}</title>
+    {%- include partage.html %}
     <link rel="stylesheet" href="{{ '/css/style.css' | relative_url }}" />
   </head>
 

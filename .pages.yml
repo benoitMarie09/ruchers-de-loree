@@ -60,6 +60,16 @@ content:
         type: image
         options:
           extensions: [svg, png]
+      - name: description
+        label: Description du site
+        description: Une phrase, affichée par les moteurs de recherche et dans les aperçus de lien (Facebook, messageries).
+        type: string
+      - name: image_partage
+        label: Image d'aperçu des liens
+        description: JPEG ou PNG de 1200 × 630 px. Affichée quand un lien vers le site est partagé.
+        type: image
+        options:
+          extensions: [jpg, jpeg, png]
       - name: titre
         label: Titre
         type: string
