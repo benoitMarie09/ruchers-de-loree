@@ -13,7 +13,7 @@ title: Galerie photos
       >
         <div class="gallery-item" tabindex="0" role="button">
           <img
-            src="images/thumbnails/gallery1-thumb.jpg"
+            src="images/gallery1.jpg"
             alt="[photo1]consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore"
             loading="lazy"
           />
@@ -21,7 +21,7 @@ title: Galerie photos
 
         <div class="gallery-item" tabindex="0" role="button">
           <img
-            src="images/thumbnails/gallery2-thumb.jpg"
+            src="images/gallery2.jpg"
             alt="[photo2]consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore"
             loading="lazy"
           />
@@ -29,7 +29,7 @@ title: Galerie photos
 
         <div class="gallery-item" tabindex="0" role="button">
           <img
-            src="images/thumbnails/gallery3-thumb.jpg"
+            src="images/gallery3.jpg"
             alt="[photo3]consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore"
             loading="lazy"
           />
@@ -37,7 +37,7 @@ title: Galerie photos
 
         <div class="gallery-item" tabindex="0" role="button">
           <img
-            src="images/thumbnails/gallery4-thumb.jpg"
+            src="images/gallery4.jpg"
             alt="[photo4]consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore"
             loading="lazy"
           />
@@ -45,7 +45,7 @@ title: Galerie photos
 
         <div class="gallery-item" tabindex="0" role="button">
           <img
-            src="images/thumbnails/gallery5-thumb.jpg"
+            src="images/gallery5.jpg"
             alt="[photo5]consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore"
             loading="lazy"
           />
@@ -53,7 +53,7 @@ title: Galerie photos
 
         <div class="gallery-item" tabindex="0" role="button">
           <img
-            src="images/thumbnails/gallery6-thumb.jpg"
+            src="images/gallery6.jpg"
             alt="[photo6]consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore"
             loading="lazy"
           />
@@ -61,7 +61,7 @@ title: Galerie photos
 
         <div class="gallery-item" tabindex="0" role="button">
           <img
-            src="images/thumbnails/gallery7-thumb.jpg"
+            src="images/gallery7.jpg"
             alt="[photo7]consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore"
             loading="lazy"
           />
@@ -69,7 +69,7 @@ title: Galerie photos
 
         <div class="gallery-item" tabindex="0" role="button">
           <img
-            src="images/thumbnails/gallery8-thumb.jpg"
+            src="images/gallery8.jpg"
             alt="[photo8]consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore"
             loading="lazy"
           />
@@ -77,7 +77,7 @@ title: Galerie photos
 
         <div class="gallery-item" tabindex="0" role="button">
           <img
-            src="images/thumbnails/gallery9-thumb.jpg"
+            src="images/gallery9.jpg"
             alt="[photo9]consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore"
             loading="lazy"
           />
@@ -85,7 +85,7 @@ title: Galerie photos
 
         <div class="gallery-item" tabindex="0" role="button">
           <img
-            src="images/thumbnails/gallery10-thumb.jpg"
+            src="images/gallery10.jpg"
             alt="[photo10]consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore"
             loading="lazy"
           />
@@ -93,7 +93,7 @@ title: Galerie photos
 
         <div class="gallery-item" tabindex="0" role="button">
           <img
-            src="images/thumbnails/gallery11-thumb.jpg"
+            src="images/gallery11.jpg"
             alt="[photo11]consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore"
             loading="lazy"
           />
@@ -223,11 +223,7 @@ title: Galerie photos
           const img = item.querySelector("img");
 
           if (img) {
-            const optimizedSrc = img.src
-              .replace("thumbnails/", "optimized/")
-              .replace("-thumb", "");
-
-            this.lightboxImg.src = optimizedSrc;
+            this.lightboxImg.src = img.src;
             this.lightboxImg.alt = img.alt;
             this.lightboxDesc.textContent = img.alt;
           }
