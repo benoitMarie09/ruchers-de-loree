@@ -10,20 +10,47 @@
   </head>
 
   <body>
-    <header>
-      <nav class="navbar">
-        <ul>
-          {%- assign liens = "/,Accueil|/products.html,Nos produits|/elevage.html,Notre élevage|/gallery.html,Photos|/contact.html,Nous contacter" | split: "|" %}
-          {%- for lien in liens %}
-          {%- assign l = lien | split: "," %}
-          <li><a href="{{ l[0] | relative_url }}"{% if page.url == l[0] %} aria-current="page"{% endif %}>{{ l[1] }}</a></li>
-          {%- endfor %}
-        </ul>
-      </nav>
+    <header class="entete">
+      <div class="conteneur entete__contenu">
+        <a class="entete__nom" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+        <nav class="entete__nav">
+          <ul>
+            {%- assign liens = "/,Accueil|/products.html,Nos produits|/elevage.html,Notre élevage|/gallery.html,Photos|/contact.html,Contact" | split: "|" %}
+            {%- for lien in liens %}
+            {%- assign l = lien | split: "," %}
+            <li><a href="{{ l[0] | relative_url }}"{% if page.url == l[0] %} aria-current="page"{% endif %}>{{ l[1] }}</a></li>
+            {%- endfor %}
+          </ul>
+        </nav>
+      </div>
     </header>
 {{ content }}
-    <footer class="footer">
-      <p>© {{ site.time | date: "%Y" }} {{ site.title }}. Tous droits réservés.</p>
+    {%- assign contact = site.data.contact %}
+    <footer class="pied">
+      <div class="conteneur pied__colonnes">
+        <div>
+          <p class="pied__nom">{{ site.title }}</p>
+          <p>{{ site.data.accueil.sous_titre | escape }}</p>
+        </div>
+        <div>
+          <h4>Nous trouver</h4>
+          {%- if contact.adresse %}
+          <p>{{ contact.adresse | escape }}</p>
+          {%- endif %}
+          {%- if contact.telephone %}
+          <p>{{ contact.telephone | escape }}</p>
+          {%- endif %}
+          {%- if contact.email %}
+          <p><a href="mailto:{{ contact.email | escape }}">{{ contact.email | escape }}</a></p>
+          {%- endif %}
+        </div>
+        <div>
+          <h4>Commander</h4>
+          <p><a href="{{ site.data.produits.boutique | escape }}" target="_blank">Boutique en ligne</a></p>
+          <p><a href="{{ '/contact.html' | relative_url }}">Nous contacter</a></p>
+        </div>
+      </div>
+      <p class="conteneur pied__droits">© {{ site.time | date: "%Y" }} {{ site.title }}. Tous droits réservés.</p>
     </footer>
   </body>
 </html>
