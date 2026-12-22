@@ -46,9 +46,25 @@ la miellerie a un logo, le décliner pour ces icônes.
      **Page Contact** : les textes de chaque page ;
    - **Galerie photos** : les photos et leurs légendes.
 
-Le logo affiché au-dessus du titre de l'accueil se dépose dans
-**Page Accueil → Logo** (SVG ou PNG à fond transparent, carré). Laissé
-vide, rien ne s'affiche.
+### Page Accueil
+
+De haut en bas, l'accueil affiche :
+
+- la **bannière** : l'illustration de l'étiquette Causse de Blandas
+  (`images/bandeau.jpg`), dont le bas s'efface dans le fond. Elle se
+  remplace dans *Bannière* (environ 1150 × 320 px) ;
+- l'**accroche** : *Phrase manuscrite*, *Titre*, *Introduction* ;
+- le **récit** : *Surtitre*, *Titre*, *Texte* (un paragraphe par
+  élément) et *Photo du récit*. Sans photo, le texte est centré ;
+- **Nos miels** : les produits cochés « À la une » (voir plus bas) ;
+- **La vie au rucher** : les 4 premières photos de la galerie.
+
+Le **logo**, facultatif, s'affiche à gauche du nom dans l'en-tête
+(*Page Accueil → Logo*, SVG ou PNG à fond transparent, carré).
+
+Le pied de page reprend la *Description du site*, l'adresse, le
+téléphone et l'e-mail de **Page Contact** (une ligne vide n'est pas
+affichée) et le lien de la boutique en ligne.
 
 Chaque enregistrement dans Pages CMS crée un commit sur GitHub. Le site
 est republié quelques minutes plus tard.
@@ -62,12 +78,16 @@ est republié quelques minutes plus tard.
 | Photo | oui | Recadrée automatiquement dans la carte |
 | Description | non | Les retours à la ligne sont conservés |
 | Étiquettes | non | Contenances, saison, goût… une par ligne |
+| À la une | non | Affiché sur l'accueil, dans « Nos miels » |
 | Ordre d'affichage | non | Voir ci-dessous |
 
 Les produits sont triés par **Ordre d'affichage**, du plus petit nombre
 au plus grand. Les produits sans ordre apparaissent en dernier. Numéroter
 de 10 en 10 (10, 20, 30…) permet d'insérer un produit sans tout
 renuméroter.
+
+L'accueil montre au plus **3 produits à la une**, dans l'ordre
+d'affichage. Sans produit coché, la section disparaît.
 
 Le lien des boutons « Acheter en ligne » se règle une seule fois, dans
 **Page Nos produits → Adresse de la boutique en ligne**.
@@ -87,14 +107,14 @@ Pages CMS.
 Le site contient encore des textes factices (« Lorem ipsum… »,
 « aspernatur aut odit… »). Les remplacer dans :
 
-- **Page Accueil** : introduction et présentation ;
+- **Page Accueil** : introduction et texte du récit ;
 - **Page Nos produits** : sous-titre, introduction, textes « Achat en
   ligne » et « Contact direct » ;
 - **Page Notre élevage** : introduction, philosophie, valeurs et
   méthodes ;
 - **Produits** : la description de chaque produit ;
 - **Galerie photos** : la légende de chaque photo ;
-- **Page Contact** : téléphone et adresse.
+- **Page Contact** : téléphone et adresse (repris en pied de page).
 
 ## 6. Préparer les images
 
@@ -124,27 +144,34 @@ Le pied de page indique « Tous droits réservés ».
 
 ## 7. Modifier le thème
 
-L'apparence est réglée dans `css/style.css`. Les principales couleurs,
-polices et arrondis sont des variables, en haut du fichier :
+L'apparence est réglée dans `css/style.css`. Ses couleurs viennent de
+l'étiquette Causse de Blandas. Les couleurs, polices et arrondis sont des
+variables, en haut du fichier :
 
 | Variable | Rôle |
 |---|---|
-| `--primary-gold` | Doré : boutons, titres de section, accents |
-| `--secondary-gold` | Doré foncé : dégradés des boutons |
-| `--accent-honey` | Miel clair : fonds des encadrés et étiquettes |
-| `--dark-brown` | Brun foncé : texte principal, titres |
-| `--medium-brown` | Brun moyen : sous-titres, pied de page |
-| `--light-cream` | Crème : fond de la présentation de l'accueil |
-| `--warm-white` | Blanc chaud : fond des pages |
-| `--shadow-color`, `--shadow-hover` | Ombres des cartes, au repos et au survol |
-| `--font-primary` | Police du texte et des titres |
-| `--font-secondary` | Police des boutons |
-| `--radius-sm`, `--radius-md`, `--radius-lg` | Arrondis, du plus petit au plus grand |
+| `--papier` | Fond des pages (blanc cassé du papier de l'étiquette) |
+| `--encre` | Texte principal et titres |
+| `--encre-douce` | Texte secondaire |
+| `--viperine` | Bleu-violet des fleurs de vipérine : boutons, liens, touches manuscrites |
+| `--viperine-fonce` | Pied de page, boutons au survol |
+| `--miel` | Jaune miel : soulignés du menu, bordures des méthodes |
+| `--miel-clair`, `--miel-fonce` | Fond et texte des pastilles |
+| `--sauge` | Vert sauge : petits titres en capitales |
+| `--trait` | Bordures fines |
+| `--police-titres` | Fraunces, pour les titres |
+| `--police-texte` | Inter, pour le texte |
+| `--police-manuscrite` | Caveat, pour les touches écrites à la main |
+| `--rayon` | Arrondi des cartes |
+| `--largeur-max` | Largeur maximale du contenu |
 
-Une couleur s'écrit au format hexadécimal, par exemple `#b8956a`.
-Certaines couleurs sont encore écrites directement dans les règles
-(vert des boutons d'achat, fonds transparents) : les chercher dans le
-fichier pour les changer.
+Une couleur s'écrit au format hexadécimal, par exemple `#5b5f99`.
+
+Les polices sont hébergées dans `assets/fonts/` (licence libre, voir
+`assets/fonts/OFL.txt`), sans appel à un service extérieur. Pour en
+changer, déposer un fichier `.woff2` dans ce dossier, adapter le bloc
+`@font-face` correspondant en haut de `css/style.css`, et le test
+`tests/theme.test.js`.
 
 Garder un contraste suffisant entre le texte et le fond. Un vérificateur
 en ligne comme <https://webaim.org/resources/contrastchecker/> permet de
