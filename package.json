@@ -1,10 +1,11 @@
 {
+  "type": "module",
   "name": "les-ruchers-de-l-oree",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test 'tests/*.test.js'"
   },
   "keywords": [],
   "author": "",

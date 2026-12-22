@@ -1,0 +1,200 @@
+media:
+  input: images
+  output: /images
+
+content:
+  - name: produits
+    label: Produits
+    type: collection
+    path: _produits
+    filename: '{primary}.md'
+    view:
+      fields: [titre, categorie, ordre]
+      primary: titre
+      sort: [ordre, titre]
+      default:
+        sort: ordre
+        order: asc
+    fields:
+      - name: titre
+        label: Nom du produit
+        type: string
+        required: true
+      - name: categorie
+        label: Catégorie
+        description: Les miels apparaissent aussi dans le filtre « Produit de la ruche ».
+        type: select
+        required: true
+        options:
+          values:
+            - { value: miel, label: Miel }
+            - { value: produit-ruche, label: Produit de la ruche }
+            - { value: produit-transforme, label: Produit transformé }
+      - name: image
+        label: Photo
+        type: image
+        required: true
+        options:
+          extensions: [jpg, jpeg, png, webp]
+      - name: description
+        label: Description
+        type: text
+      - name: etiquettes
+        label: Étiquettes
+        description: "Une par ligne, par exemple : 250g / 500g / 1kg, Récolte été."
+        type: string
+        list: true
+      - name: ordre
+        label: Ordre d'affichage
+        description: Les plus petits nombres s'affichent en premier. Sans ordre, le produit passe en dernier.
+        type: number
+
+  - name: accueil
+    label: Page Accueil
+    type: file
+    path: _data/accueil.yml
+    fields:
+      - name: titre
+        label: Titre
+        type: string
+        required: true
+      - name: sous_titre
+        label: Sous-titre
+        type: string
+      - name: introduction
+        label: Introduction
+        type: text
+      - name: image
+        label: Photo de présentation
+        type: image
+        required: true
+        options:
+          extensions: [jpg, jpeg, png, webp]
+      - name: image_legende
+        label: Description de la photo
+        description: Lue par les lecteurs d'écran et affichée si la photo ne charge pas.
+        type: string
+      - name: presentation_titre
+        label: Titre de la présentation
+        type: string
+      - name: presentation
+        label: Présentation
+        description: Un paragraphe par élément.
+        type: text
+        list: true
+
+  - name: produits_page
+    label: Page Nos produits
+    type: file
+    path: _data/produits.yml
+    fields:
+      - name: titre
+        label: Titre
+        type: string
+        required: true
+      - name: sous_titre
+        label: Sous-titre
+        type: string
+      - name: introduction
+        label: Introduction
+        type: text
+      - name: boutique
+        label: Adresse de la boutique en ligne
+        description: Lien des boutons « Acheter en ligne » et « Voir la boutique ».
+        type: string
+        required: true
+      - name: achat_en_ligne
+        label: Texte « Achat en ligne »
+        type: text
+      - name: contact_direct
+        label: Texte « Contact direct »
+        type: text
+
+  - name: elevage
+    label: Page Notre élevage
+    type: file
+    path: _data/elevage.yml
+    fields:
+      - name: titre
+        label: Titre
+        type: string
+        required: true
+      - name: introduction
+        label: Introduction
+        type: text
+      - name: philosophie_titre
+        label: Titre de la philosophie
+        type: string
+      - name: philosophie
+        label: Philosophie
+        type: text
+      - name: valeurs
+        label: Valeurs
+        type: object
+        list: true
+        fields:
+          - name: titre
+            label: Titre
+            type: string
+            required: true
+          - name: texte
+            label: Texte
+            type: text
+      - name: methodes_titre
+        label: Titre des méthodes
+        type: string
+      - name: methodes
+        label: Méthodes
+        type: object
+        list: true
+        fields:
+          - name: titre
+            label: Titre
+            type: string
+            required: true
+          - name: texte
+            label: Texte
+            type: text
+
+  - name: galerie
+    label: Galerie photos
+    type: file
+    path: _data/galerie.yml
+    fields:
+      - name: photos
+        label: Photos
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Photo
+            type: image
+            required: true
+            options:
+              extensions: [jpg, jpeg, png, webp]
+          - name: legende
+            label: Légende
+            description: Affichée sous la photo agrandie.
+            type: string
+
+  - name: contact
+    label: Page Contact
+    type: file
+    path: _data/contact.yml
+    fields:
+      - name: titre
+        label: Titre
+        type: string
+        required: true
+      - name: introduction
+        label: Introduction
+        type: text
+      - name: telephone
+        label: Téléphone
+        type: string
+      - name: email
+        label: E-mail
+        type: string
+      - name: adresse
+        label: Adresse
+        type: string
