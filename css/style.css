@@ -32,7 +32,7 @@
   --miel: #e1a63f;
   --miel-clair: #f6e7c4;
   --miel-fonce: #8a5f12;
-  --sauge: #6e8a58;
+  --sauge: #56703f;
   --trait: #e7e4dc;
   --police-titres: "Fraunces", Georgia, serif;
   --police-texte: "Inter", system-ui, sans-serif;
@@ -230,7 +230,7 @@ a {
   font-size: 0.75rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--miel);
+  color: var(--miel-clair);
 }
 
 .pied p {
@@ -245,7 +245,7 @@ a {
   margin-top: 40px;
   padding-top: 18px;
   border-top: 1px solid rgba(255, 255, 255, 0.15);
-  color: #b9b7d0;
+  color: #cfcde2;
 }
 
 @media (max-width: 600px) {

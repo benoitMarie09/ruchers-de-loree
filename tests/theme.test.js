@@ -11,7 +11,7 @@ const palette = {
   '--miel': '#e1a63f',
   '--miel-clair': '#f6e7c4',
   '--miel-fonce': '#8a5f12',
-  '--sauge': '#6e8a58',
+  '--sauge': '#56703f',
   '--trait': '#e7e4dc',
 };
 
