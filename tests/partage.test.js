@@ -10,3 +10,7 @@ const pages = ['index.html', 'products.html', 'elevage.html', 'gallery.html', 'c
 test('les pages demandent à ne pas servir à l’entraînement d’IA', () => {
   for (const page of pages) assert.equal(metas(lire(page))['robots'], 'noai, noimageai', page);
 });
+
+test('le pied de page réserve les droits', () => {
+  for (const page of pages) assert.match(lire(page), /<p>© \d{4} Les Ruchers de l’Orée\. Tous droits réservés\.<\/p>/, page);
+});
