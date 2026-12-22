@@ -1,14 +1,19 @@
 # Les Ruchers de l’Orée
 
 Site de la miellerie, publié avec GitHub Pages sur
-<https://www.lesruchersdeloree.fr> et modifiable avec Pages CMS.
+<https://benoitmarie09.github.io/ruchers-de-loree/> et modifiable avec
+Pages CMS.
 
 ## 1. Publication
 
 Chaque modification poussée sur `main` est publiée automatiquement par
 GitHub Pages (*Settings → Pages* : *Deploy from a branch*, branche
-`main`, dossier `/ (root)`). Le nom de domaine est indiqué dans le
-fichier `CNAME`.
+`main`, dossier `/ (root)`).
+
+Le site est servi dans le sous-dossier `/ruchers-de-loree/`, indiqué par
+`baseurl` dans `_config.yml`. Pour passer plus tard sur un nom de
+domaine propre, ajouter un fichier `CNAME` contenant ce domaine, mettre
+`baseurl` à `""` et `url` à l'adresse du domaine.
 
 ### Aperçu des liens (Facebook, e-mail, messageries)
 
@@ -129,16 +134,36 @@ Les vignettes des produits et de la galerie sont recadrées au centre.
 
 ### Protéger les photos contre l'entraînement d'IA
 
-Aucune mesure n'empêche totalement la copie d'une image publiée. Deux
-protections sont en place :
+Aucune mesure n'empêche totalement la copie d'une image publiée. Une
+protection est en place, une seconde reste à ajouter :
 
 1. **La balise `noai`**, présente sur toutes les pages. Elle demande aux
    robots de ne pas utiliser le contenu pour entraîner des IA. Seuls
    certains robots la respectent.
-2. **Le fichier `robots.txt`**, à la racine du projet. Il interdit le
-   site aux principaux robots d'IA (GPTBot, ClaudeBot, CCBot…). Les
-   moteurs de recherche classiques (Google, Bing) continuent d'indexer
-   le site. La liste des robots évolue : la vérifier de temps en temps.
+2. **Un fichier `robots.txt`**. GitHub Pages ne le lit qu'à la racine du
+   domaine, donc pas depuis ce dépôt. Pour l'ajouter, créer sur GitHub
+   un second dépôt public nommé exactement `benoitMarie09.github.io`,
+   activer Pages dessus comme pour celui-ci, et y déposer un fichier
+   `robots.txt` contenant :
+
+   ```text
+   User-agent: GPTBot
+   User-agent: ChatGPT-User
+   User-agent: CCBot
+   User-agent: Google-Extended
+   User-agent: ClaudeBot
+   User-agent: anthropic-ai
+   User-agent: PerplexityBot
+   User-agent: Bytespider
+   User-agent: Applebot-Extended
+   User-agent: meta-externalagent
+   Disallow: /
+   ```
+
+   Ce fichier vaut pour tous les sites publiés sous
+   `benoitmarie09.github.io`, dont le portfolio. Les moteurs de recherche
+   classiques (Google, Bing) continuent d'indexer le site. La liste des
+   robots évolue : la vérifier de temps en temps.
 
 Le pied de page indique « Tous droits réservés ».
 
@@ -194,7 +219,7 @@ Lancer le serveur depuis ce dossier :
 scripts/serve.sh
 ```
 
-Le site s'affiche à l'adresse <http://localhost:4000/> et se met à jour à
+Le site s'affiche à l'adresse <http://localhost:4000/ruchers-de-loree/> et se met à jour à
 chaque modification.
 
 Pour lancer les tests (Node.js requis). Ils vérifient notamment que la
