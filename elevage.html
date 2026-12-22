@@ -3,16 +3,11 @@ layout: defaut
 title: Notre élevage
 description: "Découvrez nos méthodes d'élevage respectueuses des abeilles et de l'environnement dans les Cévennes."
 ---
-
+{% assign d = site.data.elevage %}
     <section class="elevage-hero">
       <div class="elevage-hero-content">
-        <h1>[elevage:titre_hero]Notre approche de l'apiculture</h1>
-        <p>
-          [elevage:texte_intro_hero]perspiciatis unde omnis iste natus error sit
-          voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque
-          ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae
-          dicta sunt explicabo
-        </p>
+        <h1>{{ d.titre | escape }}</h1>
+        <p>{{ d.introduction | escape | newline_to_br }}</p>
       </div>
     </section>
 
@@ -20,106 +15,31 @@ description: "Découvrez nos méthodes d'élevage respectueuses des abeilles et 
       <div class="container">
         <!-- Philosophie -->
         <section class="section-block">
-          <h2 class="section-title">
-            [elevage:titre_philosophie]Notre philosophie
-          </h2>
+          <h2 class="section-title">{{ d.philosophie_titre | escape }}</h2>
           <p style="font-size: 1.2rem; line-height: 1.8; color: #6b5538">
-            [elevage:texte_philosophie_intro] aspernatur aut odit aut fugit, sed
-            quia consequuntur magni dolores eos qui ratione voluptatem sequi
-            nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit
-            amet, consectetur, adipisci velit, sed quia non numquam eius modi
-            tempora incidunt ut labore et dolore magnam aliquam quaerat
-            voluptatem. Ut enim ad minima veniam, quis nostrum exercitationem
-            ullam corporis suscipit
+            {{ d.philosophie | escape | newline_to_br }}
           </p>
 
           <ul class="values-list">
+            {%- for valeur in d.valeurs %}
             <li>
-              <strong>[elevage:valeur_1]aspernatur aut odit</strong>
-              [elevage:valeur_texte_1]quae ab illo inventore veritatis et quasi
-              architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam
-              voluptatem quia voluptas sit
+              <strong>{{ valeur.titre | escape }}</strong>
+              {{ valeur.texte | escape | newline_to_br }}
             </li>
-            <li>
-              <strong>[elevage:valeur_2]aspernatur aut odit</strong>
-              [elevage:valeur_texte_2]quae ab illo inventore veritatis et quasi
-              architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam
-              voluptatem quia voluptas sit
-            </li>
-            <li>
-              <strong>[elevage:valeur_3]aspernatur aut odit</strong>
-              [elevage:valeur_texte_3]quae ab illo inventore veritatis et quasi
-              architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam
-              voluptatem quia voluptas sit
-            </li>
-            <li>
-              <strong>[elevage:valeur_4]aspernatur aut odit</strong>
-              [elevage:valeur_texte_4]quae ab illo inventore veritatis et quasi
-              architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam
-              voluptatem quia voluptas sit
-            </li>
+            {%- endfor %}
           </ul>
         </section>
 
         <!-- Méthodes d'élevage -->
         <section class="section-block">
-          <h2 class="section-title">
-            [elevage:titre_methode]aspernatur aut odit
-          </h2>
+          <h2 class="section-title">{{ d.methodes_titre | escape }}</h2>
           <div class="method-grid">
+            {%- for methode in d.methodes %}
             <div class="method-card">
-              <h3>[elevage:methode_1]aspernatur aut odit</h3>
-              <p>
-                [elevage:methode_texte_1]aspernatur aut odit aut fugit, sed quia
-                consequuntur magni dolores eos qui ratione voluptatem sequi
-                nesciunt. Neque porro quisquam
-              </p>
+              <h3>{{ methode.titre | escape }}</h3>
+              <p>{{ methode.texte | escape | newline_to_br }}</p>
             </div>
-
-            <div class="method-card">
-              <h3>[elevage:methode_2]aspernatur aut odit</h3>
-              <p>
-                a[elevage:methode_texte_2]spernatur aut odit aut fugit, sed quia
-                consequuntur magni dolores eos qui ratione voluptatem sequi
-                nesciunt. Neque porro quisquam
-              </p>
-            </div>
-
-            <div class="method-card">
-              <h3>[elevage:methode_3]aspernatur aut odit</h3>
-              <p>
-                a[elevage:methode_texte_3]spernatur aut odit aut fugit, sed quia
-                consequuntur magni dolores eos qui ratione voluptatem sequi
-                nesciunt. Neque porro quisquam
-              </p>
-            </div>
-
-            <div class="method-card">
-              <h3>[elevage:methode_4]aspernatur aut odit</h3>
-              <p>
-                a[elevage:methode_texte_4]spernatur aut odit aut fugit, sed quia
-                consequuntur magni dolores eos qui ratione voluptatem sequi
-                nesciunt. Neque porro quisquam
-              </p>
-            </div>
-
-            <div class="method-card">
-              <h3>[elevage:methode_5]aspernatur aut odit</h3>
-              <p>
-                a[elevage:methode_texte_5]spernatur aut odit aut fugit, sed quia
-                consequuntur magni dolores eos qui ratione voluptatem sequi
-                nesciunt. Neque porro quisquam
-              </p>
-            </div>
-
-            <div class="method-card">
-              <h3>[elevage:methode_6]aspernatur aut odit</h3>
-              <p>
-                a[elevage:methode_texte_6]spernatur aut odit aut fugit, sed quia
-                consequuntur magni dolores eos qui ratione voluptatem sequi
-                nesciunt. Neque porro quisquam
-              </p>
-            </div>
+            {%- endfor %}
           </div>
         </section>
       </div>

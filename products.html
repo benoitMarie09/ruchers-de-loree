@@ -2,15 +2,12 @@
 layout: defaut
 title: Nos produits
 ---
-
+{% assign d = site.data.produits %}
     <!-- Header spécifique produits -->
     <section class="products-header">
-      <h1>[products:titre]Nos Miels Bio</h1>
-      <p class="subtitle">[products:sous_titre]Lorem ipsum dolor sit</p>
-      <p class="intro-text">
-        [products:intro]Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-        sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-      </p>
+      <h1>{{ d.titre | escape }}</h1>
+      <p class="subtitle">{{ d.sous_titre | escape }}</p>
+      <p class="intro-text">{{ d.introduction | escape | newline_to_br }}</p>
     </section>
 
     <!-- Filtres -->
@@ -58,7 +55,7 @@ title: Nos produits
             </div>
             <div class="product-footer">
               <a
-                href="https://commande.kuupanda.com/producteur/7842/pro"
+                href="{{ d.boutique | escape }}"
                 target="_blank"
                 class="contact-btn kuupanda"
                 >Acheter en ligne</a
@@ -90,7 +87,7 @@ title: Nos produits
             </div>
             <div class="product-footer">
               <a
-                href="https://commande.kuupanda.com/producteur/7842/pro"
+                href="{{ d.boutique | escape }}"
                 target="_blank"
                 class="contact-btn kuupanda"
                 >Acheter en ligne</a
@@ -122,7 +119,7 @@ title: Nos produits
             </div>
             <div class="product-footer">
               <a
-                href="https://commande.kuupanda.com/producteur/7842/pro"
+                href="{{ d.boutique | escape }}"
                 target="_blank"
                 class="contact-btn kuupanda"
                 >Acheter en ligne</a
@@ -154,7 +151,7 @@ title: Nos produits
             </div>
             <div class="product-footer">
               <a
-                href="https://commande.kuupanda.com/producteur/7842/pro"
+                href="{{ d.boutique | escape }}"
                 target="_blank"
                 class="contact-btn kuupanda"
                 >Acheter en ligne</a
@@ -186,7 +183,7 @@ title: Nos produits
             </div>
             <div class="product-footer">
               <a
-                href="https://commande.kuupanda.com/producteur/7842/pro"
+                href="{{ d.boutique | escape }}"
                 target="_blank"
                 class="contact-btn kuupanda"
                 >Acheter en ligne</a
@@ -214,7 +211,7 @@ title: Nos produits
             </div>
             <div class="product-footer">
               <a
-                href="https://commande.kuupanda.com/producteur/7842/pro"
+                href="{{ d.boutique | escape }}"
                 target="_blank"
                 class="contact-btn kuupanda"
                 >Acheter en ligne</a
@@ -245,7 +242,7 @@ title: Nos produits
             </div>
             <div class="product-footer">
               <a
-                href="https://commande.kuupanda.com/producteur/7842/pro"
+                href="{{ d.boutique | escape }}"
                 target="_blank"
                 class="contact-btn kuupanda"
                 >Acheter en ligne</a
@@ -276,7 +273,7 @@ title: Nos produits
             </div>
             <div class="product-footer">
               <a
-                href="https://commande.kuupanda.com/producteur/7842/pro"
+                href="{{ d.boutique | escape }}"
                 target="_blank"
                 class="contact-btn kuupanda"
                 >Acheter en ligne</a
@@ -328,12 +325,10 @@ title: Nos produits
             <p
               style="font-size: 0.95rem; line-height: 1.6; margin-bottom: 1rem"
             >
-              [products:info_achat_en_ligne]Lorem ipsum dolor sit amet,
-              consectetur adipiscing elit. Commandez directement via notre
-              partenaire Kuupanda.
+              {{ d.achat_en_ligne | escape | newline_to_br }}
             </p>
             <a
-              href="https://commande.kuupanda.com/producteur/7842/pro"
+              href="{{ d.boutique | escape }}"
               target="_blank"
               class="contact-btn kuupanda"
               >Voir la boutique</a
@@ -346,9 +341,7 @@ title: Nos produits
             <p
               style="font-size: 0.95rem; line-height: 1.6; margin-bottom: 1rem"
             >
-              [products:info_contact_direct]Lorem ipsum dolor sit amet,
-              consectetur adipiscing elit. Contactez-nous pour des commandes
-              spéciales.
+              {{ d.contact_direct | escape | newline_to_br }}
             </p>
             <a href="contact.html" class="contact-btn contact"
               >Nous contacter</a

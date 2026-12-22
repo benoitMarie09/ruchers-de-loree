@@ -1,36 +1,24 @@
 ---
 layout: defaut
 ---
-
+{% assign d = site.data.accueil %}
     <section class="hero">
       <div class="overlay">
         <div class="hero-content">
           <img src="images/beehive-icon.svg" alt="Logo ruche" class="logo" />
-          <h1>[index:titre]Les Ruchers de l’Orée</h1>
-          <h2>[index:sous_titre]Bienvenue sur notre site</h2>
-          <p>
-            [index:introduction]orem ipsum dolor sit amet, consectetur
-            adipiscing eli,<br />
-            Nous produisons du miel bio dans les Cévennes.
-          </p>
+          <h1>{{ d.titre | escape }}</h1>
+          <h2>{{ d.sous_titre | escape }}</h2>
+          <p>{{ d.introduction | escape | newline_to_br }}</p>
         </div>
       </div>
     </section>
 
     <section class="presentation">
       <div class="container">
-        <h2>[index:presentation_title]À propos de nos ruchers</h2>
-        <p>
-          [index:presentation_1]minim veniam, quis nostrud exercitation ullamco
-          laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor
-          in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
-          pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-          culpa qui officia
-        </p>
-        <p>
-          [index:presentation_2]Sed ut perspiciatis unde omnis iste natus error
-          sit voluptatem accusantium doloremque laudantium
-        </p>
+        <h2>{{ d.presentation_titre | escape }}</h2>
+        {%- for paragraphe in d.presentation %}
+        <p>{{ paragraphe | escape | newline_to_br }}</p>
+        {%- endfor %}
         <img
           src="images/gallery4.jpg"
           alt="Nos ruchers dans les Cévennes"
